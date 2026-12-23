@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DRYP · Coffee &amp; Craft · Farid Town, Sahiwal</title>
+<meta name="description" content="DRYP Coffee & Craft, Main Farid Town Road, Sahiwal. Modern bites and slow brews. Open daily 2 PM to 1:30 AM. Full menu with prices.">
+<meta name="theme-color" content="#2a160d">
+<meta property="og:title" content="DRYP · Coffee & Craft">
+<meta property="og:description" content="Modern bites & slow brews. Farid Town, Sahiwal. Open daily 2 PM – 1:30 AM.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Archivo+Black&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f4ecdc;--paper:#efe4cf;--slate:#363f3e;--warm:#c8873e;--bg:#2a160d;--bg2:#5b311b;--ac:#e8a25c;--ink:#fbf3ea;--mute:rgba(251,243,234,.7);--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--slate);font:500 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+#pre{position:fixed;inset:0;z-index:90;background:var(--cream);display:grid;place-items:center}
+#pre .mk{width:min(360px,64vw);position:relative}
+#pre .drop{position:absolute;left:61.5%;top:8%;width:4.2%;aspect-ratio:.75;background:var(--slate);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:0}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,56px);transition:background .4s,color .4s}
+header .lg{height:40px;width:auto}
+header .lg.s{display:none}
+header.sc:not(.light){background:rgba(18,9,7,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header.light{background:rgba(244,236,220,.92);backdrop-filter:blur(10px);color:var(--slate)}
+header.light .lg.c{display:none}header.light .lg.s{display:block}
+header:not(.light){color:var(--ink)}
+header.light .btn.ink{background:var(--slate);color:var(--cream)}
+nav{display:flex;gap:28px;font-size:14px;font-weight:600}
+nav a{opacity:.85}nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding:13px 22px;border-radius:999px;transition:transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.sl{background:var(--slate);color:var(--cream)}
+.btn.gh{border:1.5px solid currentColor}
+#stage{position:relative;height:100svh;min-height:640px;overflow:hidden;touch-action:pan-y;user-select:none;background:var(--bg);color:var(--ink);transition:background-color 1s var(--ease);perspective:1400px}
+#stage .glow{position:absolute;inset:-20%;background:radial-gradient(closest-side at 62% 55%,var(--bg2),transparent 72%);transition:background 1s var(--ease)}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;width:100%;height:100%}
+.bigword{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font:700 clamp(120px,24vw,400px)/.8 Cardo,serif;letter-spacing:-.04em;color:rgba(255,255,255,.06);white-space:nowrap;pointer-events:none}
+.copy{position:absolute;left:clamp(18px,6vw,96px);top:50%;transform:translateY(-50%);width:min(470px,40vw);z-index:5}
+.count{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--ac);transition:color 1s}
+.name{font:400 clamp(46px,6.2vw,104px)/.95 Cardo,serif;letter-spacing:-.02em;margin:14px 0 16px}
+.name em{font-style:italic;color:var(--ac);transition:color 1s}
+.line{overflow:hidden;display:block;padding-bottom:.08em}.line>span{display:inline-block}
+.desc{color:var(--mute);max-width:34ch}
+.pr{display:flex;gap:14px;align-items:center;margin:22px 0 28px}
+.pr b{font:400 34px/1 Cardo,serif}.pr span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
+.cupwrap{position:absolute;left:62%;top:55%;translate:-50% -50%;height:min(72vh,640px);aspect-ratio:.6;z-index:3}
+.cupwrap img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 50px 50px rgba(0,0,0,.45)) drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.cupwrap:after{content:"";position:absolute;left:14%;right:14%;bottom:-2%;height:6%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);z-index:-1}
+.ing{position:absolute;z-index:4;pointer-events:none}
+.ing img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45))}
+.ing.far{z-index:2}.ing.far img{filter:blur(4px) brightness(.85)}
+.ing.near{z-index:6}.ing.near img{filter:blur(1.5px) drop-shadow(0 30px 30px rgba(0,0,0,.5))}
+.ctrl{position:absolute;right:clamp(18px,4vw,56px);bottom:clamp(40px,8vh,90px);display:flex;align-items:center;gap:14px;z-index:7}
+.arrow{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(255,255,255,.05);cursor:pointer;color:var(--ink);transition:background .3s,transform .3s}
+.arrow:hover{background:rgba(255,255,255,.15);transform:scale(1.06)}
+.dots{display:flex;gap:8px;margin-right:12px}
+.dots b{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.3);transition:width .5s var(--ease),background .5s;cursor:pointer}
+.dots b.on{width:28px;background:var(--ink)}
+.hint{position:absolute;left:clamp(18px,6vw,96px);bottom:clamp(40px,8vh,90px);font-size:13px;color:var(--mute);z-index:6;display:flex;gap:10px;align-items:center}
+.hint i{width:36px;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.hint i:after{content:"";position:absolute;inset:0;background:var(--ink);animation:sw 1.8s var(--ease) infinite}
+@keyframes sw{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.wave{position:absolute;right:clamp(18px,4vw,56px);top:17%;width:86px;z-index:6;filter:brightness(1.7)}
+.wave img{transform-origin:50% 90%;animation:wv 3.2s ease-in-out infinite}
+@keyframes wv{0%,100%{transform:rotate(0)}10%{transform:rotate(-4deg)}20%{transform:rotate(3deg)}30%{transform:rotate(0)}}
+section.s{padding:clamp(90px,11vw,150px) clamp(18px,6vw,96px);position:relative}
+.kick{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--warm)}
+h2{font:400 clamp(42px,5.4vw,82px)/.98 Cardo,serif;letter-spacing:-.02em;margin:12px 0 20px;max-width:15ch}
+h2 em{font-style:italic;color:var(--warm)}
+.lead{max-width:50ch;font-size:17px;opacity:.82}
+.decide{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,60px);align-items:center;background:var(--paper);border-radius:28px;padding:clamp(28px,4vw,56px);margin-top:10px}
+.decide img{width:110px}
+.decide h3{font:400 clamp(30px,3.4vw,48px)/1.05 Cardo,serif}
+.decide p{opacity:.75;margin-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 30px;position:sticky;top:76px;z-index:5;background:var(--cream);padding:10px 0}
+.tabs button{font:700 13px Manrope,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(54,63,62,.25);background:transparent;color:var(--slate);cursor:pointer;transition:background .3s,color .3s}
+.tabs button.on{background:var(--slate);color:var(--cream);border-color:var(--slate)}
+.cats{columns:3 320px;column-gap:clamp(28px,4vw,64px)}
+.cat{break-inside:avoid;margin-bottom:44px;transition:filter .4s}
+.cat.dim{filter:opacity(.18)}
+.cat h4{font:400 26px/1 "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:-.01em;padding-bottom:10px;border-bottom:3px solid var(--slate);margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(54,63,62,.18);font-weight:600;font-size:15px}
+.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row small{display:block;font-weight:500;opacity:.6;font-size:12.5px}
+.winter{background:#120907;color:#f1e4cc;overflow:hidden}
+.winter .top{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.28em;color:#d9a46a}
+.winter .mast{font:400 clamp(110px,22vw,340px)/.82 Cardo,serif;letter-spacing:-.02em;color:#f1e4cc;margin:40px 0 -4vw;position:relative;z-index:2;text-align:center}
+.winter .ph{border-radius:22px;overflow:hidden;position:relative}
+.winter .ph img{width:100%;height:clamp(320px,52vw,640px);object-fit:cover;transform-origin:50% 60%}
+.winter .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,9,7,.5),transparent 30%,transparent 60%,rgba(18,9,7,.9))}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(30px,6vw,90px);margin-top:50px}
+.wl h5{font-size:13px;letter-spacing:.28em;color:#d9a46a;font-weight:600;border-bottom:1px solid rgba(217,164,106,.35);padding-bottom:12px;margin-bottom:8px}
+.wi{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;padding:16px 0;align-items:baseline}
+.wi .n{font:400 22px Cardo,serif;color:#d9a46a}
+.wi h6{font:400 clamp(24px,2.4vw,34px)/1.1 Cardo,serif;color:#f08a5d}
+.wi .p{font:400 24px Cardo,serif;color:#e6c79c;white-space:nowrap}
+.wi p{grid-column:2/4;font-size:14.5px;opacity:.75}
+.winter .foot{text-align:center;margin-top:50px;font-size:13px;letter-spacing:.3em;color:#d9a46a}
+.visit{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:end}
+.facts{display:grid;gap:24px}
+.facts div{border-top:1px solid rgba(54,63,62,.2);padding-top:14px}
+.facts small{display:block;font-size:12px;letter-spacing:.16em;font-weight:700;opacity:.6;margin-bottom:4px}
+.facts p{font:400 26px/1.25 Cardo,serif}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.thumbs{width:92px;margin-left:8px}
+footer{padding:40px clamp(18px,6vw,96px) 46px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;border-top:1px solid rgba(54,63,62,.15)}
+footer img{height:34px}
+.rv{opacity:0;transform:translateY(40px)}
+@media (max-width:820px){
+ nav{display:none}header .lg{height:32px}
+ .copy{left:20px;right:20px;width:auto;top:auto;bottom:130px;transform:none}
+ .name{font-size:clamp(42px,12vw,62px);margin:8px 0 8px}
+ .desc{font-size:14.5px}.pr{margin:12px 0 0}.pr b{font-size:28px}.copy .btn{display:none}
+ .cupwrap{left:50%;top:33%;height:min(42vh,370px)}
+ .bigword{top:30%}
+ .ctrl{left:20px;right:20px;justify-content:space-between;bottom:48px}
+ .hint{display:none}.wave{display:none}
+ .arrow{width:50px;height:50px}
+ .decide{grid-template-columns:1fr;text-align:center;justify-items:center}
+ .tabs{top:64px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .tabs button{flex:none}
+ .wl,.visit{grid-template-columns:1fr}
+ footer{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="pre"><div class="mk"><img src="img/logo-slate.webp" alt="DRYP Coffee & Craft"><span class="drop"></span></div></div>
+
+<header id="hdr">
+ <a href="#top" aria-label="DRYP home"><img class="lg c" src="img/logo-cream.webp" alt="DRYP Coffee &amp; Craft"><img class="lg s" src="img/logo-slate.webp" alt=""></a>
+ <nav><a href="#menu">Menu</a><a href="#winter">Winter Edition</a><a href="#visit">Visit</a></nav>
+ <a class="btn ink" href="#visit">Find us</a>
+</header>
+
+<main id="top">
+<section id="stage" aria-roledescription="carousel" aria-label="DRYP Iced Brews">
+ <div class="glow"></div>
+ <svg id="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+ <div class="bigword" id="bigword">DRYP</div>
+ <div class="copy">
+  <div class="count" id="count"></div>
+  <h1 class="name" id="name"></h1>
+  <p class="desc" id="desc"></p>
+  <div class="pr"><b id="price"></b><span>Iced · Signature</span></div>
+  <a class="btn ink" href="#menu">See the full menu</a>
+ </div>
+ <div class="cupwrap" id="cupwrap"></div>
+ <div id="ings"></div>
+ <div class="wave" aria-hidden="true"><img src="img/mascot-3.webp" alt=""></div>
+ <div class="hint"><i></i>Swipe for a new flavour</div>
+ <div class="ctrl">
+  <div class="dots" id="dots"></div>
+  <span style="display:flex;gap:12px">
+  <button class="arrow" id="prev" aria-label="Previous drink"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="arrow" id="next" aria-label="Next drink"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+  </span>
+ </div>
+</section>
+
+<section class="s" id="menu">
+ <div class="kick rv">THE MENU</div>
+ <h2 class="rv">Modern bites &amp; <em>slow brews.</em></h2>
+ <p class="lead rv">Everything we pour and bake, with prices in rupees.</p>
+ <div class="decide rv">
+  <img src="img/mascot-5.webp" alt="" aria-hidden="true">
+  <div><h3>Can't decide?</h3><p>Let us pick one of the six DRYP Iced Brews for you.</p></div>
+  <button class="btn sl" id="pick" style="border:0;cursor:pointer">Pick for me</button>
+ </div>
+ <div class="tabs" id="tabs"></div>
+ <div class="cats" id="cats"></div>
+</section>
+
+<section class="s winter" id="winter">
+ <div class="top"><span>THE WINTER EDITION</span><span>ISSUE 01</span></div>
+ <div class="mast">DRYP</div>
+ <div class="ph"><img src="img/winter-burgers.webp" alt="Nashville fish burgers with fries and coleslaw at DRYP"></div>
+ <div class="wl">
+  <div><h5>BURGERS</h5>
+   <div class="wi"><span class="n">01</span><h6>Nashville Rouge</h6><span class="p">Rs 1200</span><p>Fire-fried Nashville fish, jalapeño, cucumber, tomato, iceberg and burger sauce. Coleslaw, tartar sauce and fries on the side.</p></div>
+   <div class="wi"><span class="n">02</span><h6 style="color:#f1e4cc">Crunch Riviera</h6><span class="p">Rs 1100</span><p>Golden fried fish, cucumber, tomato, iceberg and burger sauce. Coleslaw, tartar sauce and fries on the side.</p></div>
+  </div>
+  <div><h5>FISH</h5>
+   <div class="wi"><span class="n">03</span><h6>NashFillet Heat</h6><span class="p">Rs 2200</span><p>Three Nashville hot fish fillets, cayenne glazed and crackling. With fries, tartar and salsa dip.</p></div>
+   <div class="wi"><span class="n">04</span><h6 style="color:#f1e4cc">The Classic Crisp</h6><span class="p">Rs 2050</span><p>Six golden crispy fish strips. With fries, tartar and salsa dip.</p></div>
+  </div>
+ </div>
+ <div class="foot">SERVED ALL WINTER AT DRYP</div>
+</section>
+
+<section class="s" id="visit">
+ <div class="visit">
+  <div>
+   <div class="kick rv">VISIT</div>
+   <h2 class="rv">Open daily, <em>2 PM till 1:30 AM.</em></h2>
+   <p class="lead rv">Main Farid Town Road, Sahiwal. Walk in, order at the bar, stay as long as you like.</p>
+   <div class="acts rv">
+    <a class="btn sl" href="https://maps.app.goo.gl/XnRPRN9EXAuLE6Cz7" target="_blank" rel="noopener">Get directions</a>
+    <a class="btn gh" href="tel:+923108444226">Call 0310 844 4226</a>
+    <img class="thumbs" src="img/mascot-1.webp" alt="" aria-hidden="true">
+   </div>
+  </div>
+  <div class="facts rv">
+   <div><small>ADDRESS</small><p>918-B Main, Farid Town,<br>Sahiwal</p></div>
+   <div><small>HOURS</small><p>Every day, 2 PM – 1:30 AM</p></div>
+   <div><small>INSTAGRAM</small><p><a href="https://www.instagram.com/dryp.cc/" target="_blank" rel="noopener">@dryp.cc</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><img src="img/logo-slate.webp" alt="DRYP Coffee &amp; Craft"><span>Modern bites &amp; slow brews · Farid Town, Sahiwal</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+const D=[
+ {f:'1-tiramisu',n:['Tiramisu','Iced Latte'],k:'Tiramisu',p:900,bg:'#2a160d',bg2:'#5b311b',ac:'#e8a25c',d:'The dessert, poured cold. Espresso, cream and cocoa over ice.',ing:['7-beans','11-ladyfinger','7-beans','11-ladyfinger','7-beans','7-beans']},
+ {f:'2-spanish',n:['Spanish','Iced Latte'],k:'Spanish',p:750,bg:'#3a2210',bg2:'#80501f',ac:'#f3c37a',d:'Sweet condensed milk meets a bold shot. The classic, done our way.',ing:['7-beans','7-beans','7-beans','7-beans','7-beans','7-beans']},
+ {f:'3-pistachio',n:['Hazelnut','Pistachio'],k:'Pistachio',p:850,bg:'#17261a',bg2:'#3f6a3c',ac:'#b8d77a',d:'Nutty, creamy and cold. Hazelnut and pistachio with espresso over ice.',ing:['8-pistachio','7-beans','8-pistachio','8-pistachio','7-beans','8-pistachio']},
+ {f:'4-redvelvet',n:['Red Velvet','Iced Latte'],k:'Velvet',p:850,bg:'#3a0d14',bg2:'#8c1d2c',ac:'#ff9aa8',d:'Cake-shop red velvet in a glass, layered with espresso and cold milk.',ing:['7-beans','11-ladyfinger','7-beans','7-beans','11-ladyfinger','7-beans']},
+ {f:'5-blueberry',n:['Blueberry','Pancake Latte'],k:'Blueberry',p:900,bg:'#1b1736',bg2:'#40357a',ac:'#b7a8ff',d:'Breakfast in a cup: blueberry and pancake notes with espresso over ice.',ing:['9-blueberries','9-blueberries','9-blueberries','9-blueberries','9-blueberries','9-blueberries']},
+ {f:'6-popcorn',n:['Popcorn','Iced Latte'],k:'Popcorn',p:800,bg:'#3a2608',bg2:'#8f6416',ac:'#ffd36b',d:'Sweet, salty, buttery. Movie-night popcorn meets espresso and cold milk.',ing:['10-popcorn','10-popcorn','7-beans','10-popcorn','10-popcorn','7-beans']}
+];
+const MENU=[
+ ['The Brews',[['Espresso','300 / 350','Single / double shot'],['Americano',400],['Cappuccino',550],['Macchiato',400],['Latte',550],['Mocha',650]]],
+ ['Hot Choc',[['Hot Chocolate',550]]],
+ ['DRYP Hot Brews',[['Tiramisu Latte',650],['Caramel Latte',650],['Pistachio Latte',700],['Hazelnut Latte',650],['Spanish Latte',600]]],
+ ['Iced Brews',[['Iced Americano',550],['Plain Iced Latte',600],['Vanilla Iced Latte',750],['Caramel Iced Latte',750],['Hazelnut Iced Latte',750],['Spanish Iced Latte',750],['Popcorn Iced Latte',800],['Pistachio Iced Latte',800]]],
+ ['DRYP Iced Brews',[['Spiced Banana Latte',900],['Blueberry Pancake Latte',900],['Red Velvet Iced Latte',850],['Hazelnut Pistachio Iced Latte',850],['Tiramisu Iced Latte',900]]],
+ ['Frappes',[['Crunchy Vanilla Frappe',850],['Pistachio Frappe',850],['Chocolate Fudge Frappe',800],['Red Velvet Frappe',800]]],
+ ["DRYP'd Matcha",[['Pink Blueberry Matcha',1050],['Strawberry Matcha',950],['Mango Matcha',950],['Strawberry Coconut Matcha',950]]],
+ ['Mocktails',[['Watermelon',400],['Peach',400],['Mango',400],['Strawberry',400],['Blueberry',400],['Passion Fruit',400],['Strawberry & Peach',400]]],
+ ['Smoothies',[['Strawberry Smoothie',800],['Blueberry Smoothie',800],['Coconut Smoothie',800],['Mango Smoothie',800],['Make Your Own Smoothie',850]]],
+ ['Shakes',[['Banana Oreo Spiced Crunch',800],['Choco Meltdown',800],['Strawberry Cheesecake',800],['Mango Berry Bliss',850]]],
+ ['Cookies',[['Chunky Boi',300],['Chocolate Trinity',350],['Matilda Bomb',400],['Hazelnut Bloom',400]]],
+ ['Brownies',[['Fudge Core',300],['Loaded Chunk',300],['Midnight Oreo',350],['Caramelized Lotus',400]]]
+];
+const GROUPS={All:null,Coffee:['The Brews','DRYP Hot Brews','Iced Brews','DRYP Iced Brews','Frappes'],'Matcha & more':["DRYP'd Matcha",'Hot Choc','Mocktails','Smoothies','Shakes'],Bakes:['Cookies','Brownies']};
+const POS=[[-.8,-.6,70],[.74,-.48,56],[-.92,.2,86],[.88,.28,62],[-.56,.8,50],[.64,.84,74]],DEPTH=['far','mid','near','mid','far','near'];
+const $=s=>document.querySelector(s),stage=$('#stage'),ings=$('#ings'),cw=$('#cupwrap');
+D.forEach(x=>{new Image().src='img/'+x.f+'.webp'});
+$('#dots').innerHTML=D.map((_,k)=>`<b data-k="${k}"></b>`).join('');
+$('#cats').innerHTML=MENU.map(([c,items])=>`<div class="cat" data-c="${c}"><h4>${c}</h4>${items.map(([n,p,s])=>`<div class="row"><span>${n}${s?`<small>${s}</small>`:''}</span><span>Rs ${p}</span></div>`).join('')}</div>`).join('');
+$('#tabs').innerHTML=Object.keys(GROUPS).map((g,k)=>`<button class="${k?'':'on'}" data-g="${g}">${g}</button>`).join('');
+$('#tabs').onclick=e=>{const g=e.target.dataset.g;if(!g)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b===e.target));const L=GROUPS[g];document.querySelectorAll('.cat').forEach(c=>c.classList.toggle('dim',!!L&&!L.includes(c.dataset.c)))};
+let i=0,busy=false;
+function render(dir){const x=D[i],r=document.documentElement.style;
+ r.setProperty('--bg',x.bg);r.setProperty('--bg2',x.bg2);r.setProperty('--ac',x.ac);
+ $('#count').textContent=String(i+1).padStart(2,'0')+' / 06 · DRYP ICED BREWS';
+ $('#name').innerHTML=`<span class="line"><span>${x.n[0]}</span></span><span class="line"><span><em>${x.n[1]}</em></span></span>`;
+ $('#desc').textContent=x.d;$('#price').textContent='Rs '+x.p;$('#bigword').textContent=x.k;
+ document.querySelectorAll('.dots b').forEach((b,k)=>b.classList.toggle('on',k===i));
+ cw.innerHTML=`<img class="shot" src="img/${x.f}.webp" alt="${x.n.join(' ')} at DRYP">`;
+ const w=stage.clientWidth,h=stage.clientHeight,mob=w<820,cx=mob?w*.5:w*.62,cy=mob?h*.33:h*.55,R=mob?Math.min(w*.44,190):Math.min(w*.2,320);
+ ings.innerHTML=x.ing.map((t,k)=>{const[p,q,s]=POS[k],dk=DEPTH[k],sz=(mob?s*.9:s*1.9)*(dk==='near'?1.3:dk==='far'?.7:1);return `<div class="ing ${dk}" data-d="${dk==='far'?.4:dk==='near'?1.6:1}" style="width:${sz}px;height:${sz}px;left:${cx+p*R-sz/2}px;top:${cy+q*R*1.15-sz/2}px"><img src="img/${t}.webp" alt=""></div>`}).join('');
+ if(!window.gsap){busy=false;return}
+ const tl=gsap.timeline({onComplete:()=>busy=false});
+ tl.from('#name .line>span',{yPercent:110,duration:.9,ease:'expo.out',stagger:.08},0)
+  .from(['#count','#desc','.pr'],{y:24,autoAlpha:0,duration:.7,ease:'power3.out',stagger:.05},.15)
+  .from('#cupwrap .shot',{xPercent:dir*-70,yPercent:14,rotateY:dir*-40,rotate:dir*-10,autoAlpha:0,duration:1.2,ease:'expo.out'},0)
+  .from('.ing',{scale:0,rotate:()=>gsap.utils.random(-120,120),x:()=>gsap.utils.random(-140,140)*dir,y:120,autoAlpha:0,duration:1.2,ease:'back.out(1.6)',stagger:.05},.2)
+  .from('#bigword',{xPercent:-50+dir*20,autoAlpha:0,duration:1.2,ease:'expo.out'},0);
+ document.querySelectorAll('.ing').forEach((e,k)=>gsap.to(e,{y:'+='+(10+k*3),rotate:gsap.utils.random(-14,14),duration:2.4+k*.3,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.3}));
+}
+function go(d,to){if(busy||!window.gsap)return;busy=true;gsap.timeline({onComplete:()=>{i=to!=null?to:(i+d+D.length)%D.length;render(d)}})
+ .to('#name .line>span',{yPercent:-110,duration:.45,ease:'power3.in',stagger:.05},0)
+ .to(['#desc','.pr','#count'],{autoAlpha:0,y:-16,duration:.35,ease:'power2.in'},0)
+ .to('#cupwrap .shot',{xPercent:d*70,rotateY:d*40,rotate:d*10,autoAlpha:0,duration:.5,ease:'power3.in'},0)
+ .to('.ing',{scale:0,autoAlpha:0,duration:.4,ease:'power2.in',stagger:.02},0)
+ .to('#bigword',{autoAlpha:0,duration:.4},0)
+ .add(()=>gsap.set(['#desc','.pr','#count','#bigword'],{clearProps:'all'}))}
+$('#next').onclick=()=>go(1);$('#prev').onclick=()=>go(-1);
+$('#dots').onclick=e=>{const k=+e.target.dataset.k;if(isNaN(k)||k===i)return;go(k>i?1:-1,k)};
+$('#pick').onclick=()=>{let k;do{k=Math.floor(Math.random()*D.length)}while(k===i);scrollTo({top:0,behavior:'smooth'});setTimeout(()=>go(1,k),600)};
+addEventListener('keydown',e=>{if(scrollY>innerHeight*.6)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let sx=null;stage.addEventListener('pointerdown',e=>sx=e.clientX);stage.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+stage.addEventListener('pointermove',e=>{if(!window.gsap||matchMedia('(pointer:coarse)').matches)return;const r=stage.getBoundingClientRect(),px=e.clientX/r.width-.5,py=e.clientY/r.height-.5;
+ gsap.to('#cupwrap .shot',{rotateY:px*16,rotateX:py*-8,x:px*20,y:py*12,duration:1,ease:'power3.out'});
+ document.querySelectorAll('.ing').forEach(e=>{const d=+e.dataset.d;gsap.to(e.firstChild,{x:px*-60*d,y:py*-40*d,duration:1.2,ease:'power3.out'})})});
+addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(()=>render(0),200)});
+let auto=setInterval(()=>{if(!document.hidden&&scrollY<200)go(1)},7000);stage.addEventListener('pointerdown',()=>clearInterval(auto),{once:true});
+function start(){
+ if(!window.gsap){$('#pre').remove();document.querySelectorAll('.rv').forEach(e=>e.style.cssText='opacity:1;transform:none');render(1);return}
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.utils.toArray('.rv').forEach(e=>gsap.to(e,{opacity:1,y:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:e,start:'top 88%'}}));
+ gsap.set('.cat',{opacity:0,y:50});ScrollTrigger.batch('.cat',{start:'top 92%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,ease:'expo.out',stagger:.06})});
+ gsap.from('.winter .mast',{yPercent:40,autoAlpha:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'#winter',start:'top 70%'}});
+ gsap.fromTo('.winter .ph img',{scale:1.18},{scale:1,scrollTrigger:{trigger:'.winter .ph',start:'top bottom',end:'bottom top',scrub:1}});
+ gsap.from('.wi',{y:40,autoAlpha:0,duration:.9,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.wl',start:'top 85%'}});
+ gsap.to('#cupwrap',{yPercent:-22,scale:.88,scrollTrigger:{trigger:'#stage',start:'top top',end:'bottom top',scrub:1}});
+ gsap.from('.thumbs',{rotate:-25,y:30,autoAlpha:0,duration:1,ease:'back.out(2)',scrollTrigger:{trigger:'#visit',start:'top 70%'}});
+ const hdr=$('#hdr'),setH=()=>{const m=$('#menu').offsetTop-80,w=$('#winter'),wt=w.offsetTop-80,wb=wt+w.offsetHeight;hdr.classList.toggle('light',scrollY>=m&&!(scrollY>=wt&&scrollY<wb));hdr.classList.toggle('sc',scrollY>40)};
+ addEventListener('scroll',setH,{passive:true});setH();
+ const pre=gsap.timeline();
+ pre.from('#pre img',{clipPath:'inset(0 100% 0 0)',duration:.9,ease:'expo.inOut'})
+  .fromTo('#pre .drop',{opacity:1,y:-30,scaleY:.5},{y:'420%',scaleY:1.3,duration:.7,ease:'power2.in'})
+  .to('#pre',{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'expo.inOut'},'-=.15').set('#pre',{display:'none'});
+ pre.add(()=>render(1),'-=.55');
+}
+addEventListener('load',()=>window.ScrollTrigger&&ScrollTrigger.refresh());document.fonts&&document.fonts.ready?document.fonts.ready.then(start):start();
+</script>
+</body>
+</html>
